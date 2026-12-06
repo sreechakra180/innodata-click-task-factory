@@ -1,0 +1,8 @@
+# Nested clone of pallets/click, fetched by the setup step in README.md
+click-base/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+pipeline/work/
+tasks/*/harbor-runs/

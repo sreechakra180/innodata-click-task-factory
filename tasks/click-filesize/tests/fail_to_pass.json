@@ -1,0 +1,18 @@
+[
+  "tests/test_feature_filesize.py::test_binary_units[1023-1023 B]",
+  "tests/test_feature_filesize.py::test_binary_units[1024-1 KiB]",
+  "tests/test_feature_filesize.py::test_binary_units[1048576-1 MiB]",
+  "tests/test_feature_filesize.py::test_binary_units[1536-1.5 KiB]",
+  "tests/test_feature_filesize.py::test_decimal_units[0-0 B]",
+  "tests/test_feature_filesize.py::test_decimal_units[1000-1 KB]",
+  "tests/test_feature_filesize.py::test_decimal_units[1000000000000000-1 PB]",
+  "tests/test_feature_filesize.py::test_decimal_units[1000000000000000000-1000 PB]",
+  "tests/test_feature_filesize.py::test_decimal_units[1500-1.5 KB]",
+  "tests/test_feature_filesize.py::test_decimal_units[2048-2 KB]",
+  "tests/test_feature_filesize.py::test_decimal_units[2500000-2.5 MB]",
+  "tests/test_feature_filesize.py::test_decimal_units[999-999 B]",
+  "tests/test_feature_filesize.py::test_default_is_decimal",
+  "tests/test_feature_filesize.py::test_exported_at_top_level",
+  "tests/test_feature_filesize.py::test_negative_count_is_rejected",
+  "tests/test_feature_filesize.py::test_used_in_command_output"
+]

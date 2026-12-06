@@ -1,0 +1,1 @@
+{"id": "usage-hint", "title": "Add hint argument to click.UsageError", "module": "src/click/exceptions.py", "change_kind": "new-error-argument"}

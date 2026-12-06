@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "innodata/click-filesize"
+version = "1.0.0"
+description = "Add click.format_filesize for human-readable byte counts"
+keywords = ["click", "python", "cli", "feature-development"]
+
+[[task.authors]]
+name = "Innodata Hackathon Team"
+
+[metadata]
+track = "1"
+repo = "https://github.com/pallets/click"
+repo_tag = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+task_type = "feature"
+change_kind = "new-helper-function"
+module = "src/click/utils.py"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 900.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

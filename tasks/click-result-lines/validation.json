@@ -1,0 +1,63 @@
+{
+  "id": "result-lines",
+  "title": "Add Result.stdout_lines to click.testing",
+  "gates": {
+    "fail_to_pass": {
+      "feature_tests": 9,
+      "fail_at_base": 9,
+      "pass_after_patch": 9,
+      "passed": true
+    },
+    "pass_to_pass": {
+      "regression_tests": 2356,
+      "excluded_unstable": [],
+      "excluded_unstable_count": 0,
+      "broken_by_patch": [],
+      "passed": true
+    },
+    "reward_simulation": {
+      "nop": 0.0,
+      "oracle": 1.0,
+      "passed": true
+    },
+    "flake": {
+      "runs_each": 3,
+      "unstable_feature_tests": [],
+      "unstable_existing_tests": 0,
+      "passed": true
+    },
+    "symbols": {
+      "passed": true,
+      "checked": [
+        "stderr_lines",
+        "stdout_lines"
+      ],
+      "missing": []
+    },
+    "mutation": {
+      "total": 6,
+      "invalid_skipped": 0,
+      "killed": 6,
+      "score": 1.0,
+      "survivors": [],
+      "passed": true
+    },
+    "harbor_lint": {
+      "exit_code": 1,
+      "accepted_warnings": [
+        "shared-verifier"
+      ],
+      "blocking_rules": [],
+      "passed": true,
+      "output_tail": "tasks\\click-result-lines\\task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.\n"
+    },
+    "harbor_live": {
+      "docker": false,
+      "passed": null,
+      "note": "Docker is not running, so harbor nop/oracle were not run."
+    }
+  },
+  "rejected": [],
+  "accepted": true,
+  "seconds": 120.3
+}

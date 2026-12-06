@@ -1,0 +1,11 @@
+[
+  "tests/test_feature_result_lines.py::test_blank_lines_are_kept",
+  "tests/test_feature_result_lines.py::test_crlf_line_endings_are_stripped",
+  "tests/test_feature_result_lines.py::test_empty_output_gives_empty_list",
+  "tests/test_feature_result_lines.py::test_lines_are_split",
+  "tests/test_feature_result_lines.py::test_returns_a_list_of_strings",
+  "tests/test_feature_result_lines.py::test_stderr_lines_are_split",
+  "tests/test_feature_result_lines.py::test_stderr_lines_empty_when_nothing_written",
+  "tests/test_feature_result_lines.py::test_stdout_and_stderr_lines_are_separate",
+  "tests/test_feature_result_lines.py::test_trailing_newline_adds_no_empty_line"
+]

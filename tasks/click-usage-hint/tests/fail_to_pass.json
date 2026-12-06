@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_usage_hint.py::test_hint_defaults_to_none",
+  "tests/test_feature_usage_hint.py::test_hint_is_keyword_only",
+  "tests/test_feature_usage_hint.py::test_hint_is_stored_on_instance",
+  "tests/test_feature_usage_hint.py::test_hint_printed_after_error_line",
+  "tests/test_feature_usage_hint.py::test_show_without_context_writes_hint",
+  "tests/test_feature_usage_hint.py::test_str_is_unchanged_by_hint"
+]

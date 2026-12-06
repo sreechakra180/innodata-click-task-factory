@@ -1,0 +1,11 @@
+[
+  "tests/test_feature_mutex_options.py::test_both_options_fail",
+  "tests/test_feature_mutex_options.py::test_both_options_fail_in_either_order",
+  "tests/test_feature_mutex_options.py::test_default_value_does_not_count",
+  "tests/test_feature_mutex_options.py::test_environment_value_does_not_count",
+  "tests/test_feature_mutex_options.py::test_mutually_exclusive_attribute_is_tuple",
+  "tests/test_feature_mutex_options.py::test_no_options_is_allowed",
+  "tests/test_feature_mutex_options.py::test_other_single_option_is_allowed",
+  "tests/test_feature_mutex_options.py::test_single_option_is_allowed",
+  "tests/test_feature_mutex_options.py::test_unrelated_options_still_combine"
+]

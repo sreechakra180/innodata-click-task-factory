@@ -1,0 +1,1 @@
+{"id": "filesize", "title": "Add click.format_filesize for human-readable byte counts", "module": "src/click/utils.py", "change_kind": "new-helper-function"}

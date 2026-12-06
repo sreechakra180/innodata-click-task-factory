@@ -1,0 +1,21 @@
+[
+  "tests/test_feature_duration.py::test_convert_returns_int_directly",
+  "tests/test_feature_duration.py::test_exported_from_types_module",
+  "tests/test_feature_duration.py::test_invalid_durations_fail[-5]",
+  "tests/test_feature_duration.py::test_invalid_durations_fail[1.5h]",
+  "tests/test_feature_duration.py::test_invalid_durations_fail[10 m]",
+  "tests/test_feature_duration.py::test_invalid_durations_fail[5x]",
+  "tests/test_feature_duration.py::test_invalid_durations_fail[]",
+  "tests/test_feature_duration.py::test_invalid_durations_fail[h]",
+  "tests/test_feature_duration.py::test_invalid_durations_fail[m5]",
+  "tests/test_feature_duration.py::test_name_and_help_metavar",
+  "tests/test_feature_duration.py::test_valid_durations[0-0]",
+  "tests/test_feature_duration.py::test_valid_durations[1d-86400]",
+  "tests/test_feature_duration.py::test_valid_durations[1d2h3m4s-93784]",
+  "tests/test_feature_duration.py::test_valid_durations[1h1h-7200]",
+  "tests/test_feature_duration.py::test_valid_durations[1h30m-5400]",
+  "tests/test_feature_duration.py::test_valid_durations[2m-120]",
+  "tests/test_feature_duration.py::test_valid_durations[30m1h-5400]",
+  "tests/test_feature_duration.py::test_valid_durations[45s-45]",
+  "tests/test_feature_duration.py::test_valid_durations[90-90]"
+]

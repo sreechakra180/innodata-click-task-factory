@@ -1,0 +1,1 @@
+{"id": "result-lines", "title": "Add Result.stdout_lines to click.testing", "module": "src/click/testing.py", "change_kind": "new-result-property"}

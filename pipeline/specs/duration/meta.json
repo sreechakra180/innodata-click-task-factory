@@ -1,0 +1,1 @@
+{"id": "duration", "title": "Add click.DURATION parameter type for values such as 1h30m", "module": "src/click/types.py", "change_kind": "new-parameter-type"}

@@ -1,0 +1,1 @@
+{"id": "mutex-options", "title": "Add mutually_exclusive constraint to click.Option", "module": "src/click/core.py", "change_kind": "new-option-constraint"}
