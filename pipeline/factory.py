@@ -45,6 +45,12 @@ CONFIG = json.loads((PIPE / "config.json").read_text(encoding="utf-8"))
 
 VENV_PY = ROOT / ".venv" / "Scripts" / "python.exe"
 PY = str(VENV_PY) if VENV_PY.exists() else sys.executable
+KEEP_ON_BUILD = [
+    "tests/fail_to_pass.json",
+    "tests/pass_to_pass.json",
+    "tests/LISTS_FROM_DOCKER",
+    "validation.json",
+]
 MUTANT_CAP = 40
 ACCEPTED_LINT_RULES = {"shared-verifier"}
 WORD_RE = re.compile(r"[A-Za-z_]\w*")
@@ -146,6 +152,10 @@ def build(spec_id: str) -> Path:
     meta = load_spec(spec_id)
     spec_dir: Path = meta["dir"]
     out = TASKS / f"click-{spec_id}"
+    keep = {}
+    for rel in KEEP_ON_BUILD:
+        if (out / rel).exists():
+            keep[rel] = (out / rel).read_bytes()
     if out.exists():
         shutil.rmtree(out)
     (out / "environment").mkdir(parents=True)
@@ -195,6 +205,9 @@ def build(spec_id: str) -> Path:
         ),
         encoding="utf-8",
     )
+    for rel, data in keep.items():
+        (out / rel).parent.mkdir(parents=True, exist_ok=True)
+        (out / rel).write_bytes(data)
     print(f"built {out.relative_to(ROOT)}")
     return out
 
@@ -503,10 +516,11 @@ def validate(spec_id: str, runs: int = 3) -> dict:
         }
 
         # Write the test lists into the task package (decided by the runs, not by an LLM).
-        (task_dir / "tests" / "fail_to_pass.json").write_text(
-            json.dumps(f2p, indent=2) + "\n", encoding="utf-8")
-        (task_dir / "tests" / "pass_to_pass.json").write_text(
-            json.dumps(p2p, indent=2) + "\n", encoding="utf-8")
+        if not (task_dir / "tests" / "LISTS_FROM_DOCKER").exists():
+            (task_dir / "tests" / "fail_to_pass.json").write_text(
+                json.dumps(f2p, indent=2) + "\n", encoding="utf-8")
+            (task_dir / "tests" / "pass_to_pass.json").write_text(
+                json.dumps(p2p, indent=2) + "\n", encoding="utf-8")
     finally:
         drop_tree(base)
         drop_tree(patched)
@@ -565,12 +579,13 @@ def write_report() -> Path:
             continue
         r = json.loads(path.read_text(encoding="utf-8"))
         g = r["gates"]
-        live = g["harbor_live"]
-        if live.get("docker"):
-            nop_live = live["nop"]["reward"]
-            oracle_live = live["oracle"]["reward"]
+        live_file = REPORTS / "harbor_live.json"
+        live_all = json.loads(live_file.read_text(encoding="utf-8")) if live_file.exists() else {}
+        if spec_id in live_all:
+            nop_live = live_all[spec_id]["nop"]
+            oracle_live = live_all[spec_id]["oracle"]
         else:
-            nop_live = oracle_live = "no Docker"
+            nop_live = oracle_live = "not run"
         rows.append(
             f"| {spec_id} | {g['reward_simulation']['nop']} | {g['reward_simulation']['oracle']} | "
             f"{nop_live} | {oracle_live} | "

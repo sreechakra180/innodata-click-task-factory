@@ -1,0 +1,22 @@
+{
+  "filesize": {
+    "nop": 0.0,
+    "oracle": 1.0
+  },
+  "duration": {
+    "nop": 0.0,
+    "oracle": 1.0
+  },
+  "mutex-options": {
+    "nop": 0.0,
+    "oracle": 1.0
+  },
+  "usage-hint": {
+    "nop": 0.0,
+    "oracle": 1.0
+  },
+  "result-lines": {
+    "nop": 0.0,
+    "oracle": 1.0
+  }
+}

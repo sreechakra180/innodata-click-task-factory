@@ -6,3 +6,4 @@ __pycache__/
 .pytest_cache/
 pipeline/work/
 tasks/*/harbor-runs/
+harbor-out/

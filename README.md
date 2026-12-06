@@ -1,74 +1,92 @@
 # Innodata Track 1: Coding Task Factory for `pallets/click`
 
-An automated pipeline that turns one real repository (`pallets/click`, pinned to tag `8.5.1`) into validated [Harbor](https://pypi.org/project/harbor/) 0.25.x feature-development task packages.
+An automated pipeline that turns one real repository (`pallets/click`, pinned to tag `8.5.1`) into five validated [Harbor](https://pypi.org/project/harbor/) 0.25.x feature-development task packages. All five pass live Harbor checks in Docker: nop = 0.0, oracle = 1.0.
 
 - Base repository: https://github.com/pallets/click
 - Base tag: `8.5.1`
-- Base commit (40 chars, recorded in every `task.toml` as `base_commit`): `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`
+- Base commit (recorded in every `task.toml` as `base_commit`): `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`
 
 ## Layout
 
 ```
-click-base/            clone of pallets/click (checked out at 8.5.1)
 pipeline/
   config.json          base repo, tag, commit, license
   factory.py           build / validate / report commands
-  specs/<id>/          one folder per feature: instruction.md, feature_test.py,
-                       solution.patch, meta.json
+  linux_lists.py       builds the test lists from Harbor runs in Docker
+  harbor_linux_all.sh  runs nop + oracle in Docker for all tasks, then rebuilds the lists
+  harbor_verify_final.sh  final nop + oracle check for all tasks
+  make_deck.py         builds solution_deck.pdf
+  specs/<id>/          one folder per feature: instruction.md, feature_test.py, solution.patch, meta.json
   templates/           Dockerfile, requirements.txt, test.sh, grade.py, grade_plugin.py
-tasks/click-<id>/      generated Harbor task packages (5 folders)
-reports/validation.md  one row per task: nop, oracle, flake, mutation, symbols, result
+scripts/quick_demo.ps1 demo script (about 2 minutes; options below)
+tasks/click-<id>/      the five generated Harbor task packages
+reports/validation.md  one row per task: rewards, flake, mutation, symbols, result
+reports/harbor_live.json  live Harbor rewards from the Docker runs
+solution_deck.pdf      solution deck
 ```
 
 ## Requirements
 
-- Windows PowerShell, Python 3.12
-- Git
-- Docker Desktop, running (needed only for the live `harbor run` checks; without it the pipeline still runs every other gate and marks the Harbor live check as not run)
-- Harbor 0.25.x: `pip install "harbor==0.25.*"`
+- Windows PowerShell, Python 3.12, Git, GitHub CLI (optional)
+- Docker Desktop, running (only for the live Harbor checks)
+- Harbor 0.25.x, installed in the venv
 
-## Run it
+## Setup (one time)
 
 ```powershell
-# one-time setup
 git clone --branch 8.5.1 https://github.com/pallets/click click-base
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .\click-base pytest "harbor==0.25.*"
-
-# build every task package, validate every task, write the report
-.\.venv\Scripts\python.exe pipeline\factory.py all
 ```
 
-Single steps:
+## Quick demo (about 2 minutes)
 
 ```powershell
-.\.venv\Scripts\python.exe pipeline\factory.py build filesize
+powershell -ExecutionPolicy Bypass -File scripts\quick_demo.ps1
+```
+
+Options:
+- `-Live`: also runs Harbor nop and oracle in Docker for `click-filesize` (about 5 minutes). Docker must be running.
+- `-Full`: re-runs every local gate for all five tasks (about 15 minutes). This overwrites `validation.json`.
+
+## Full live verification (about 25 minutes, Docker running)
+
+```powershell
+bash pipeline/harbor_linux_all.sh
+```
+
+This runs nop and oracle for each task, then rebuilds the test lists from the Linux runs.
+
+## Commands
+
+```powershell
+.\.venv\Scripts\python.exe pipeline\factory.py build all
 .\.venv\Scripts\python.exe pipeline\factory.py validate filesize
 .\.venv\Scripts\python.exe pipeline\factory.py report
-```
-
-## What a task contains
-
-Matches the Harbor layout from `harbor task init`:
-
-```
-task.toml              name, base_commit, license, verifier and environment settings
-instruction.md         the only file the agent sees
-environment/Dockerfile clones 8.5.1 at depth 1 and checks HEAD == base_commit
-environment/requirements.txt pinned test dependencies
-solution/solve.sh      applies the reference patch (oracle)
-solution/solution.patch
-tests/test.sh          verifier: runs the repo's tests, writes /logs/verifier/reward.txt
-tests/feature_test.py  hidden feature tests (not visible to the agent)
-tests/fail_to_pass.json, tests/pass_to_pass.json   written by `validate`
-tests/grade.py, tests/grade_plugin.py             reward rule and outcome recorder
+.\.venv\Scripts\harbor.exe lint tasks\click-filesize
+.\.venv\Scripts\harbor.exe run -p tasks\click-filesize -a nop -k 1 -o harbor-out\nop --no-delete -y
+.\.venv\Scripts\harbor.exe run -p tasks\click-filesize -a oracle -k 1 -o harbor-out\oracle --no-delete -y
 ```
 
 ## Reward rule
 
 - any regression test (`pass_to_pass`) not passing: `0.0`
-- otherwise the share of feature tests (`fail_to_pass`) that pass; `1.0` when all pass
+- otherwise, the share of feature tests (`fail_to_pass`) passing; `1.0` when all pass
 
-## Limits
+## Task contents
 
-See `TECHNICAL_EXPLANATION.md` for the full list. In short: the pipeline does not call an LLM, the specs were written in-session, and the live Harbor checks need Docker.
+```
+task.toml                    name, base_commit, license, verifier and environment settings
+instruction.md               the only file the agent sees
+environment/Dockerfile       clones 8.5.1 at depth 1 and checks HEAD == base_commit; installs git and less
+environment/requirements.txt pinned test dependencies
+solution/solve.sh            applies the reference patch (oracle)
+solution/solution.patch
+tests/test.sh                verifier: runs the repo's tests, writes /logs/verifier/reward.txt
+tests/feature_test.py        hidden feature tests
+tests/fail_to_pass.json, tests/pass_to_pass.json   built from Linux Harbor runs
+tests/LISTS_FROM_DOCKER      marker: the test lists came from Docker runs
+tests/grade.py, tests/grade_plugin.py             reward rule and outcome recorder
+```
+
+See `TECHNICAL_EXPLANATION.md` for the design, the gates, and the limits.
