@@ -7,3 +7,7 @@ __pycache__/
 pipeline/work/
 tasks/*/harbor-runs/
 harbor-out/
+.env
+node_modules/
+*.db
+*.tmp

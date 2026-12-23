@@ -1,5 +1,19 @@
 # Innodata Track 1: Coding Task Factory for `pallets/click`
 
+<!-- demo:start -->
+[![Watch the demo of Coding Task Factory for click](https://sreechakra180.github.io/project-videos/innodata-click-task-factory/thumb.jpg)](https://sreechakra180.github.io/project-videos/innodata-click-task-factory/)
+
+**[Watch the video](https://sreechakra180.github.io/project-videos/innodata-click-task-factory/)** (3:11, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/innodata-click-task-factory/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+
+**Status:** Completed - all five tasks accepted by the project's own gates
+
+**Known limits**
+
+- Two tasks let a small number of mutants survive (see the report)
+- Harbor results shown are saved results; they were not re-run for the video
+<!-- demo:end -->
+
+
 An automated pipeline that turns one real repository (`pallets/click`, pinned to tag `8.5.1`) into five validated [Harbor](https://pypi.org/project/harbor/) 0.25.x feature-development task packages. All five pass live Harbor checks in Docker: nop = 0.0, oracle = 1.0.
 
 - Base repository: https://github.com/pallets/click
