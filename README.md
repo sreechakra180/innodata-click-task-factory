@@ -3,7 +3,7 @@
 <!-- demo:start -->
 [![Watch the demo of Coding Task Factory for click](https://sreechakra180.github.io/project-videos/innodata-click-task-factory/thumb.jpg)](https://sreechakra180.github.io/project-videos/innodata-click-task-factory/)
 
-**[Watch the video](https://sreechakra180.github.io/project-videos/innodata-click-task-factory/)** (3:28, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/innodata-click-task-factory/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+**[Watch the video](https://sreechakra180.github.io/project-videos/innodata-click-task-factory/)** (3:28, AI voice) · [Google Drive](https://drive.google.com/file/d/1nPny2wEsQTS4VE_98t91dlBjFi5VTLj0/view) · **[MP4 file](https://sreechakra180.github.io/project-videos/innodata-click-task-factory/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
 **Status:** Completed - all five tasks accepted by the project's own gates
 
